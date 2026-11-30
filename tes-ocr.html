@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes OCR Struk/QRIS — Sisa</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f4ef;color:#222;padding:16px 16px 64px}
+  h1{font-size:20px;margin:4px 0 2px}
+  p.sub{color:#666;font-size:14px;margin:0 0 16px}
+  .card{background:#fff;border:1px solid #e5e0d6;border-radius:14px;padding:16px;margin-bottom:12px}
+  label.foto{display:block;text-align:center;background:#1f4d3a;color:#fff;font-weight:700;
+    padding:14px;border-radius:10px;cursor:pointer}
+  input[type=file]{display:none}
+  #pratinjau{max-width:100%;border-radius:10px;margin-top:12px;display:none}
+  #status{font-size:14px;color:#555;margin-top:10px;min-height:20px}
+  .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:6px;display:none}
+  .bar i{display:block;height:100%;background:#1f4d3a;width:0%}
+  .row{display:flex;gap:8px;align-items:center;margin:8px 0}
+  .row label{width:96px;font-size:14px;color:#555;flex:none}
+  .row input{flex:1;font-size:16px;padding:10px;border:1px solid #ccc;border-radius:8px}
+  .row input[readonly]{background:#f7f7f7}
+  pre{background:#f7f5f0;border:1px solid #e5e0d6;border-radius:10px;padding:12px;
+    font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+  .warn{background:#fff3cd;border:1px solid #e6c200;border-radius:10px;padding:10px 12px;
+    font-size:14px;display:none;margin-top:10px}
+  .ok{background:#d9f2e4;border:1px solid #4caf7d;border-radius:10px;padding:10px 12px;
+    font-size:14px;display:none;margin-top:10px}
+  button{width:100%;padding:14px;font-size:16px;font-weight:700;border:0;border-radius:10px;cursor:pointer}
+  #btn-simpan{background:#1f4d3a;color:#fff;margin-top:8px}
+  #btn-manual{background:#eee;color:#333;margin-top:8px}
+  button:disabled{opacity:.45}
+  .priv{font-size:13px;color:#666;background:#eef6f0;border:1px solid #cfe6d8;border-radius:10px;padding:10px 12px}
+  #toast{display:none;background:#222;color:#fff;text-align:center;padding:12px;border-radius:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>📷 Tes OCR Struk / QRIS</h1>
+<p class="sub">Prototipe uji kelayakan untuk aplikasi Sisa — foto struk belanja atau layar sukses QRIS, nominal terbaca otomatis.</p>
+
+<div class="card">
+  <label class="foto" for="input-foto">Pilih foto struk / QRIS</label>
+  <input type="file" id="input-foto" accept="image/*">
+  <img id="pratinjau" alt="pratinjau foto">
+  <div id="status">Belum ada foto. (Halaman tes ini memuat Tesseract.js dari file lokal di folder yang sama.)</div>
+  <div class="bar" id="bar"><i id="bar-isi"></i></div>
+</div>
+
+<div class="card" id="kartu-hasil" style="display:none">
+  <h2 style="font-size:16px;margin:0 0 4px">Hasil bacaan — periksa dulu sebelum simpan</h2>
+  <div class="warn" id="peringatan"></div>
+  <div class="ok" id="info-cocok"></div>
+  <div class="row"><label>Nominal</label><input id="f-nominal" inputmode="numeric" placeholder="cth: 87500"></div>
+  <div class="row"><label>Nama toko</label><input id="f-toko" placeholder="cth: Indomaret"></div>
+  <div class="row"><label>Tanggal</label><input id="f-tanggal" placeholder="cth: 30/11/2026"></div>
+  <div class="row"><label>Kategori</label><input id="f-kategori" value="Belanja" placeholder="cth: Makan"></div>
+  <button id="btn-simpan" disabled>✅ Benar — simpan sebagai transaksi</button>
+  <button id="btn-manual">✏️ Ketik manual saja</button>
+  <div id="toast"></div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:16px;margin:0 0 8px">Teks mentah hasil OCR</h2>
+  <pre id="teks-mentah">(belum ada)</pre>
+</div>
+
+<div class="priv">🔒 <b>Privasi:</b> foto diproses sepenuhnya di HP ini (Tesseract.js berjalan di browser).
+Foto tidak diunggah ke mana pun. Yang disimpan hanya angka + nama toko + tanggal hasil konfirmasi kamu.</div>
+
+<script src="tesseract.min.js"></script>
+<script>
+// ===== Heuristik parsing — SAMA dengan yang diuji di Node (ocr-test.js) =====
+function cariNominal(teks){
+  const lines = teks.split('\n').map(l=>l.trim()).filter(Boolean);
+  const AMT = /(?:Rp\.?|RP\.?)?\s*(\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,})/g;
+  const cands = [];
+  lines.forEach((line,i)=>{
+    let m;
+    while((m = AMT.exec(line)) !== null){
+      const val = parseInt(m[1].replace(/[.,]/g,''),10);
+      if(!val || val < 1000) continue;
+      let skor = 0; const low = line.toLowerCase();
+      if(/total|jumlah bayar|bayar|grand total/.test(low)) skor += 50;
+      if(/tunai|kembali|cash|change/.test(low)) skor -= 40;
+      if(/rp/.test(low)) skor += 10;
+      cands.push({nilai:val, baris:line, skor, idx:i});
+    }
+  });
+  cands.sort((a,b)=>b.skor-a.skor || b.nilai-a.nilai);
+  const totalLine = cands.find(c=>/total|jumlah bayar|bayar/.test(c.baris.toLowerCase()));
+  if(totalLine) return {nominal:totalLine.nilai, sumber:totalLine.baris, cara:'baris TOTAL'};
+  const rpLine = cands.filter(c=>/rp/i.test(c.baris));
+  if(rpLine.length){ rpLine.sort((a,b)=>b.nilai-a.nilai);
+    return {nominal:rpLine[0].nilai, sumber:rpLine[0].baris, cara:'angka Rp terbesar'}; }
+  if(cands.length){ cands.sort((a,b)=>b.nilai-a.nilai);
+    return {nominal:cands[0].nilai, sumber:cands[0].baris, cara:'angka terbesar (fallback)'}; }
+  return {nominal:null, sumber:null, cara:'tidak ditemukan'};
+}
+function cariMerchant(teks){
+  const lines = teks.split('\n').map(l=>l.trim()).filter(Boolean);
+  const idx = lines.findIndex(l=>/pembayaran berhasil/i.test(l));
+  if(idx >= 0 && lines[idx+1]) return lines[idx+1];
+  const first = lines.find(l=>/^[A-Z][A-Z0-9 .&'-]{3,}$/.test(l) && !/TOTAL|STRUK|TERIMA/.test(l));
+  return first || '';
+}
+function cariTanggal(teks){
+  const m = teks.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/)
+         || teks.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des)\w*\s+(\d{4})/i);
+  return m ? m[0] : '';
+}
+function cekJumlahItem(teks, totalTerbaca){
+  let jumlah = 0, nItem = 0;
+  for(const line of teks.split('\n')){
+    const m = line.trim().match(/(\d+)\s*x\s*(\d{1,3}(?:[.,]\d{3})+)\s*$/i);
+    if(m && !/total|tunai|kembali/i.test(line)){
+      jumlah += parseInt(m[1],10) * parseInt(m[2].replace(/[.,]/g,''),10); nItem++;
+    }
+  }
+  if(!nItem || totalTerbaca == null) return null;
+  return {jumlahItem:jumlah, nItem, cocok: Math.abs(jumlah-totalTerbaca) <= 100};
+}
+function rupiah(n){ return 'Rp' + (n||0).toLocaleString('id-ID'); }
+
+// ===== Alur OCR =====
+const $ = id => document.getElementById(id);
+let workerSiap = false;
+
+async function jalankanOCR(file){
+  $('status').textContent = 'Membaca foto… (pertama kali agak lama, mesin OCR dimuat di HP)';
+  $('bar').style.display = 'block';
+  try{
+    const { data } = await Tesseract.recognize(file, 'ind+eng', {
+      workerPath: 'worker.min.js',
+      corePath: 'tesseract-core-lstm.js',
+      langPath: 'traineddata',
+      cacheMethod: 'none',
+      gzip: false,
+      workerBlobURL: false, // PENTING: worker harus jalan dari URL file asli,
+      // bukan blob: URL — kalau tidak, corePath relatif tidak bisa di-resolve
+      // dan wasm gagal dimuat ("Failed to parse URL from tesseract-core-lstm.wasm")
+      logger: m => {
+        if(m.status === 'recognizing text'){
+          $('status').textContent = 'Membaca foto… ' + Math.round(m.progress*100) + '%';
+          $('bar-isi').style.width = Math.round(m.progress*100) + '%';
+        } else if(m.status === 'loading tesseract core' || m.status === 'initializing tesseract'){
+          $('status').textContent = 'Memuat mesin OCR…';
+        } else if(m.status === 'loading language traineddata'){
+          $('status').textContent = 'Memuat kamus bahasa Indonesia + Inggris…';
+        }
+      }
+    });
+    workerSiap = true;
+    $('status').textContent = 'Selesai dibaca (keyakinan ' + Math.round(data.confidence) + '%). Periksa angka di bawah — ketuk simpan kalau benar.';
+    $('bar').style.display = 'none';
+    $('teks-mentah').textContent = data.text || '(tidak ada teks terbaca)';
+    const hasil = cariNominal(data.text);
+    $('f-nominal').value = hasil.nominal || '';
+    $('f-toko').value = cariMerchant(data.text);
+    $('f-tanggal').value = cariTanggal(data.text);
+    $('kartu-hasil').style.display = 'block';
+    $('btn-simpan').disabled = !hasil.nominal;
+    const cek = cekJumlahItem(data.text, hasil.nominal);
+    if(cek && !cek.cocok){
+      $('peringatan').style.display = 'block';
+      $('peringatan').textContent = '⚠️ Hati-hati: jumlah harga item di struk ini ' + rupiah(cek.jumlahItem) +
+        ', tapi TOTAL terbaca ' + rupiah(hasil.nominal) + '. Salah satu angkanya salah baca — periksa dan betulkan nominal di atas.';
+      $('info-cocok').style.display = 'none';
+    } else if(cek && cek.cocok){
+      $('info-cocok').style.display = 'block';
+      $('info-cocok').textContent = '✓ Jumlah harga ' + cek.nItem + ' item = ' + rupiah(cek.jumlahItem) + ', cocok dengan TOTAL. Bacaan kemungkinan besar benar.';
+      $('peringatan').style.display = 'none';
+    } else {
+      $('peringatan').style.display = 'none'; $('info-cocok').style.display = 'none';
+    }
+    if(!hasil.nominal){
+      $('peringatan').style.display = 'block';
+      $('peringatan').textContent = '⚠️ Nominal tidak terbaca dari foto ini. Ketik manual saja di kolom di atas.';
+    }
+  }catch(e){
+    $('status').textContent = 'Gagal membaca foto: ' + e.message + ' — coba foto yang lebih terang & lurus, atau ketik manual.';
+    $('bar').style.display = 'none';
+  }
+}
+
+$('input-foto').addEventListener('change', ev => {
+  const file = ev.target.files[0];
+  if(!file) return;
+  const img = $('pratinjau');
+  img.src = URL.createObjectURL(file);
+  img.style.display = 'block';
+  jalankanOCR(file);
+});
+$('btn-simpan').addEventListener('click', () => {
+  const t = $('toast');
+  t.style.display = 'block';
+  t.textContent = '✓ (DEMO) Tersimpan: ' + $('f-toko').value + ' — ' + rupiah(parseInt($('f-nominal').value,10)||0) +
+    ' — ' + $('f-tanggal').value + '. Di aplikasi Sisa nanti, jatah harian langsung berubah.';
+});
+$('btn-manual').addEventListener('click', () => {
+  $('kartu-hasil').style.display = 'block';
+  $('f-nominal').focus();
+  $('btn-simpan').disabled = false;
+  $('status').textContent = 'Mode ketik manual — isi nominal, nama toko, dan tanggal, lalu simpan.';
+});
+$('f-nominal').addEventListener('input', () => {
+  $('btn-simpan').disabled = !$('f-nominal').value.trim();
+});
+</script>
+</body>
+</html>
