@@ -9,7 +9,8 @@
 <style>
 /* Landing waitlist Sisa — rombak 2 Des 2026: tatanan ala Mercora (hero dua
    kolom + kartu interaktif, masalah, fitur, cara kerja, FAQ, CTA), isi dan
-   animasi khas Sisa + busur ala Mercora (permintaan ARIEF 2 Des). Warna brand dipertahankan dari desain
+   scene WOW "HP Sisa yang hidup" di seksi masalah (permintaan ARIEF 2 Des).
+   Warna brand dipertahankan dari desain
    Client 1 Des: teal #0F766E, latar #F6F4EE, ink #17231C.
    Semua CSS/JS inline, tanpa request eksternal (font sistem saja). */
 :root{
@@ -93,12 +94,56 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .masalah-grid{display:grid;gap:16px}
 @media(min-width:900px){.masalah-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:stretch}}
 .masalah-kartu{display:grid;gap:16px;align-content:start}
-/* Panel visual busur (ala Mercora, ikon khas Sisa) */
-.panel-busur{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  padding:20px;display:flex;flex-direction:column;justify-content:center;
-  box-shadow:0 10px 30px rgb(23 35 28 / .07)}
-.panel-busur svg{width:100%;height:auto;display:block}
-.panel-busur .cap{font-size:.95rem;color:var(--mute);text-align:center;margin-top:10px}
+/* Panel visual WOW — "HP Sisa yang hidup sendiri" (permintaan ARIEF 2 Des):
+   struk terbang masuk, chip mendarat, jatah menghitung, toast. Loop 12 detik. */
+.panel-hp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;box-shadow:0 10px 30px rgb(23 35 28 / .07);overflow:hidden}
+.panel-hp .cap{font-size:.95rem;color:var(--mute);text-align:center;margin-top:10px}
+.hp-scene{position:relative;height:560px}
+@media(max-width:899px){.hp-scene{height:540px}}
+.hp-goyang{position:absolute;left:50%;top:74px;width:236px;margin-left:-118px;will-change:transform}
+.hp{background:#17231c;border-radius:30px;padding:10px;
+  box-shadow:0 18px 40px rgb(23 35 28 / .28);animation:napas 3.6s ease-in-out infinite}
+.hp-layar{position:relative;background:#f6f4ee;border-radius:20px;
+  padding:16px 14px 14px;height:428px;overflow:hidden}
+.hp-judul{font-weight:800;color:var(--brand);font-size:1.15rem}
+.hp-cap{font-size:.82rem;color:var(--mute);margin-top:2px}
+.hp-jatah{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);margin-top:2px}
+.hp-jatah.gulung{animation:gulung .45s ease-out}
+.hp-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.hp-bar>i{display:block;height:100%;width:68.4%;background:var(--brand);border-radius:99px}
+.hp-barlabel{font-size:.8rem;color:var(--mute);margin-top:6px}
+.hp-barlabel b{color:var(--ink)}
+.hp-terbaru{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--ink)}
+.hp-list{list-style:none;margin:6px 0 0;padding:0}
+.hp-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;
+  border-bottom:1px solid var(--line);font-size:.9rem}
+.hp-list li span:last-child{font-weight:700;white-space:nowrap}
+.hp-list li.baru{background:var(--brand-soft);border-radius:8px;padding:9px 8px;opacity:0}
+.hp-toast{position:absolute;left:14px;right:14px;bottom:14px;background:#17231c;color:#fff;
+  text-align:center;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;
+  opacity:0;transform:scale(.8);pointer-events:none}
+.struk-mini{position:absolute;top:8px;right:4px;width:172px;background:#fff;
+  border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.8rem;
+  box-shadow:0 8px 20px rgb(23 35 28 / .14);z-index:3;opacity:0}
+.struk-mini .row{display:flex;justify-content:space-between;padding:2px 0}
+.struk-mini .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-weight:800}
+.struk-mini .total.nyala{color:var(--brand);text-shadow:0 0 12px rgb(15 118 110 / .45)}
+.struk-mini .scan-line{position:absolute;left:0;right:0;top:0;height:12px;
+  background:linear-gradient(180deg,transparent,rgb(15 118 110 / .4),transparent);opacity:0}
+.chip-terbang{position:absolute;left:0;top:0;z-index:4;background:var(--brand);color:#fff;
+  font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 14px;opacity:0;
+  box-shadow:0 8px 18px rgb(15 118 110 / .35);white-space:nowrap}
+.koin{position:absolute;z-index:1;will-change:transform}
+.koin-in{display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--brand-soft);border:2px solid var(--brand);color:var(--brand);
+  font-size:.66rem;font-weight:800;animation:koin 3.4s ease-in-out infinite}
+.hp-bayang{position:absolute;left:50%;bottom:4px;width:200px;height:12px;
+  background:#17231c;border-radius:50%;opacity:.08;animation:bayang 3.6s ease-in-out infinite}
+@keyframes koin{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes napas{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes bayang{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.08}50%{transform:translateX(-50%) scaleX(1.06);opacity:.13}}
+@keyframes gulung{0%{transform:translateY(-5px) scale(1.03)}100%{transform:none}}
 .kartu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .kartu h3{font-size:1.08rem;font-weight:700;margin-bottom:8px}
 .kartu p{font-size:.97rem;color:var(--mute)}
@@ -252,37 +297,44 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
             <p>Kos, langganan, cicilan &mdash; jatuh temponya beda-beda, dan dendanya nyata.</p>
           </div>
         </div>
-        <div class="panel-busur muncul" id="panel-busur">
-          <svg viewBox="0 0 400 300" aria-hidden="true">
-            <path id="busur-path" d="M 30 212 Q 200 28 370 212" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round" opacity="0.55"/>
-            <ellipse cx="200" cy="292" rx="92" ry="6" fill="#17231c" opacity="0.08"/>
-            <g>
-              <rect x="118" y="230" width="164" height="56" rx="14" fill="#0f766e" stroke="#17231c" stroke-width="3"/>
-              <rect x="252" y="242" width="42" height="26" rx="8" fill="#ffffff" stroke="#17231c" stroke-width="3"/>
-              <circle cx="273" cy="255" r="5" fill="#0f766e"/>
-            </g>
-            <g class="busur-ikon" transform="translate(98 153)">
-              <circle r="21" fill="#e3efec" stroke="#0f766e" stroke-width="2.5"/>
-              <text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#0f766e">Rp</text>
-            </g>
-            <g class="busur-ikon" transform="translate(149 128)">
-              <circle r="21" fill="#e3efec" stroke="#0f766e" stroke-width="2.5"/>
-              <rect x="-9" y="-12" width="18" height="24" rx="2" fill="none" stroke="#0f766e" stroke-width="2"/>
-              <path d="M-5 -5h10M-5 0h10M-5 5h6" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
-            </g>
-            <g class="busur-ikon" transform="translate(251 128)">
-              <circle r="21" fill="#e3efec" stroke="#0f766e" stroke-width="2.5"/>
-              <rect x="-11" y="-10" width="22" height="20" rx="3" fill="none" stroke="#0f766e" stroke-width="2"/>
-              <path d="M-11 -4h22M-5 -13v3M5 -13v3" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
-              <text y="7" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">12</text>
-            </g>
-            <g class="busur-ikon" transform="translate(302 153)">
-              <circle r="21" fill="#e3efec" stroke="#0f766e" stroke-width="2.5"/>
-              <path d="M0 -11a8 8 0 0 1 8 8c0 3 1 4 2 5H-10c1-1 2-2 2-5a8 8 0 0 1 8-8z" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="0" cy="9" r="2" fill="#0f766e"/>
-            </g>
-          </svg>
-          <p class="cap">Gaji, struk, tanggal gajian, dan pengingat &mdash; semuanya bergerak bersama di sini.</p>
+        <div class="panel-hp muncul" id="panel-hp">
+          <div class="hp-scene" id="hp-scene">
+            <span class="koin" style="left:6%;top:16%" data-dalam="1"><span class="koin-in" style="width:30px;height:30px;animation-delay:-.4s">Rp</span></span>
+            <span class="koin" style="left:86%;top:30%" data-dalam="1.6"><span class="koin-in" style="width:26px;height:26px;animation-duration:4s;animation-delay:-1.2s">Rp</span></span>
+            <span class="koin" style="left:2%;top:52%" data-dalam="0.7"><span class="koin-in" style="width:26px;height:26px;animation-duration:3s;animation-delay:-2s">Rp</span></span>
+            <span class="koin" style="left:88%;top:60%" data-dalam="1.3"><span class="koin-in" style="width:30px;height:30px;animation-duration:3.8s;animation-delay:-.8s">Rp</span></span>
+            <span class="koin" style="left:12%;top:82%" data-dalam="1.9"><span class="koin-in" style="width:24px;height:24px;animation-duration:3.2s;animation-delay:-1.6s">Rp</span></span>
+            <span class="koin" style="left:82%;top:84%" data-dalam="1"><span class="koin-in" style="width:28px;height:28px;animation-duration:4.2s;animation-delay:-2.6s">Rp</span></span>
+            <div class="struk-mini" id="wow-struk" aria-hidden="true">
+              <div class="scan-line" id="wow-scan"></div>
+              <div class="row"><span>INDOMARET</span><span>12 Des</span></div>
+              <div class="row"><span>Nasi goreng</span><span>15.000</span></div>
+              <div class="row"><span>Es teh</span><span>5.000</span></div>
+              <div class="row"><span>Air mineral</span><span>5.000</span></div>
+              <div class="row total" id="wow-total"><span>TOTAL</span><span>Rp25.000</span></div>
+            </div>
+            <div class="chip-terbang" id="wow-chip" aria-hidden="true">&minus;Rp25.000</div>
+            <div class="hp-goyang" id="wow-goyang">
+              <div class="hp">
+                <div class="hp-layar">
+                  <p class="hp-judul">Sisa</p>
+                  <p class="hp-cap">Jatah aman kamu hari ini</p>
+                  <p class="hp-jatah"><span id="wow-jatah">Rp141.666</span></p>
+                  <div class="hp-bar" aria-hidden="true"><i id="wow-bar"></i></div>
+                  <p class="hp-barlabel">Terpakai <b id="wow-terpakai">Rp1.300.000</b> &middot; Sisa dana <b id="wow-sisa">Rp1.700.000</b></p>
+                  <p class="hp-terbaru">Terbaru</p>
+                  <ul class="hp-list">
+                    <li><span>Es teh</span><span>&minus;Rp5.000</span></li>
+                    <li><span>Nasi goreng</span><span>&minus;Rp30.000</span></li>
+                    <li class="baru" id="wow-baris"><span>Nasi goreng</span><span>&minus;Rp25.000</span></li>
+                  </ul>
+                  <div class="hp-toast" id="wow-toast" role="status">&#10003; Tercatat</div>
+                </div>
+              </div>
+            </div>
+            <div class="hp-bayang" aria-hidden="true"></div>
+          </div>
+          <p class="cap">Foto struk, langsung tercatat &mdash; jatah hari ini ikut berubah.</p>
         </div>
       </div>
       <div class="kartu menipis muncul" id="menipis">
@@ -496,10 +548,11 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 <script>
 (function(){
   "use strict";
-  /* Animasi landing — khas Sisa + busur ala Mercora (atas permintaan ARIEF
-     2 Des 2026): ikon khas Sisa meluncur di busur putus-putus; count-up
-     angka, bar/fill beranimasi, garis scan struk, angka hari yang berdetak,
-     reveal saat scroll. Semua inline, tanpa request eksternal. */
+  /* Animasi landing — scene WOW "HP Sisa yang hidup" (atas permintaan ARIEF
+     2 Des 2026): struk terbang masuk, chip mendarat, jatah menghitung,
+     toast; count-up angka, bar/fill beranimasi, garis scan struk, angka
+     hari yang berdetak, reveal saat scroll. Semua inline, tanpa request
+     eksternal. */
   var UANG_BEBAS = 3000000;
 
   function fmt(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); }
@@ -603,48 +656,129 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   }, { threshold: 0.3 });
   ioMenipis.observe(menipis);
 
-  /* Busur ala Mercora (atas permintaan ARIEF 2 Des 2026): 4 ikon khas Sisa
-     meluncur bersama di busur putus-putus, bolak-balik seperti bandul
-     (siklus ~28 detik, ~15 px/detik), memudar di ujung, tetap tegak. */
-  var busurPath = document.getElementById("busur-path"),
-      busurIkon = document.querySelectorAll(".busur-ikon"),
-      panelBusur = document.getElementById("panel-busur");
-  if (busurPath && busurIkon.length === 4 && panelBusur){
-    var panjangBusur = busurPath.getTotalLength(),
-        jarakIkon = 52,
-        amplitudoBusur = panjangBusur / 2 - jarakIkon,
-        periodeBusur = 28000,
-        awalBusur = null,
-        busurTerlihat = false;
-    var gerakKecil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Scene WOW — "HP Sisa yang hidup sendiri" (permintaan ARIEF 2 Des 2026,
+     menggantikan animasi sebelumnya): struk terbang masuk (easeOutBack), scan,
+     chip terbang melengkung (easeInOut) dan mendarat, jatah menghitung turun
+     (odometer), toast muncul. Loop 12 detik; jeda antar fase; di sela loop
+     HP "bernapas" + koin melayang + parallax mouse (desktop). Semua gerak
+     pakai easing — tidak ada yang linear. */
+  var panelHp = document.getElementById("panel-hp"),
+      sceneHp = document.getElementById("hp-scene"),
+      strukWow = document.getElementById("wow-struk"),
+      scanWow = document.getElementById("wow-scan"),
+      totalWow = document.getElementById("wow-total"),
+      chipWow = document.getElementById("wow-chip"),
+      goyangWow = document.getElementById("wow-goyang"),
+      jatahWow = document.getElementById("wow-jatah"),
+      barWow = document.getElementById("wow-bar"),
+      terpakaiWow = document.getElementById("wow-terpakai"),
+      sisaWow = document.getElementById("wow-sisa"),
+      barisWow = document.getElementById("wow-baris"),
+      toastWow = document.getElementById("wow-toast"),
+      koinWow = document.querySelectorAll(".koin");
+  if (panelHp && sceneHp && strukWow && chipWow && jatahWow){
+    var LOOP = 12000,
+        BATAS = 1900000,
+        gerakKecilWow = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        pointerHalus = window.matchMedia("(pointer: fine)").matches,
+        wowTerlihat = false,
+        wowAkumulasi = 0,
+        wowTerakhir = null,
+        mx = 0, my = 0, mxT = 0, myT = 0;
 
-    function gambarBusur(now){
-      if (awalBusur === null) awalBusur = now;
-      var t = (now - awalBusur) / periodeBusur * Math.PI * 2;
-      var pusat = panjangBusur / 2 + amplitudoBusur * Math.sin(t);
-      busurIkon.forEach(function(g, i){
-        var s = pusat + (i - 1.5) * jarakIkon;
-        var d = Math.min(s, panjangBusur - s);
-        var k = Math.max(0, Math.min(1, d / 40));
-        var pt = busurPath.getPointAtLength(Math.max(0, Math.min(panjangBusur, s)));
-        g.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") scale(" + (0.35 + 0.65 * k).toFixed(3) + ")");
-        g.setAttribute("opacity", (0.05 + 0.95 * k).toFixed(2));
+    function easeOutBack(x){ var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+    function easeInOut(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
+    function batasi(x){ return Math.max(0, Math.min(1, x)); }
+    function lerp(a, b, p){ return a + (b - a) * p; }
+
+    function aturAkhir(){
+      jatahWow.textContent = fmt(139583);
+      terpakaiWow.textContent = fmt(1325000);
+      sisaWow.textContent = fmt(1675000);
+      barWow.style.width = "69.7%";
+      barisWow.style.opacity = "1";
+      barisWow.style.transform = "none";
+      toastWow.style.opacity = "0";
+      strukWow.style.opacity = "0";
+      chipWow.style.opacity = "0";
+    }
+
+    function gambarWow(t){
+      /* 1 — struk melayang masuk dari kanan (0–1,2 dtk, easeOutBack) */
+      var pMasuk = batasi(t / 1200),
+          eMasuk = easeOutBack(pMasuk),
+          pHilang = batasi((t - 3200) / 600);
+      strukWow.style.opacity = String(pMasuk * (1 - pHilang));
+      strukWow.style.transform = "translate(" + ((1 - eMasuk) * 140 + mx * 4).toFixed(1) + "px," + (-8 * pHilang).toFixed(1) + "px) rotate(" + ((1 - eMasuk) * 8).toFixed(1) + "deg)";
+      /* scan menyapu struk (1,2–2,0 dtk) */
+      var pScan = batasi((t - 1200) / 800);
+      scanWow.style.opacity = (t >= 1200 && t <= 2000) ? "1" : "0";
+      scanWow.style.top = (pScan * 100).toFixed(1) + "%";
+      totalWow.classList.toggle("nyala", t >= 2000 && t <= 3400);
+      /* 2 — chip terbang melengkung ke HP (2,0–3,2 dtk, easeInOut) */
+      var pChip = batasi((t - 2000) / 1200),
+          eChip = easeInOut(pChip),
+          W = sceneHp.clientWidth, H = sceneHp.clientHeight,
+          cx = lerp(0.66 * W, 0.34 * W, eChip),
+          cy = lerp(0.08 * H, 0.58 * H, eChip) - Math.sin(eChip * Math.PI) * 70;
+      chipWow.style.opacity = String(pChip < 0.05 ? 0 : (pChip > 0.9 ? (1 - pChip) / 0.1 : 1));
+      chipWow.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px) scale(" + (1 - 0.1 * eChip).toFixed(2) + ")";
+      /* 3 — baris baru + jatah menghitung (3,2–4,2 dtk; kembali 10,5–11,5 dtk) */
+      var pBaris = batasi((t - 3200) / 1000),
+          eBaris = easeOutCubic(pBaris),
+          pKembali = batasi((t - 10500) / 1000),
+          eKembali = easeInOut(pKembali),
+          q = eBaris * (1 - eKembali);
+      barisWow.style.opacity = String(eBaris * (1 - batasi((t - 10500) / 800)));
+      barisWow.style.transform = "translateY(" + ((1 - eBaris) * 10).toFixed(1) + "px)";
+      jatahWow.textContent = fmt(141666 - 2083 * q);
+      terpakaiWow.textContent = fmt(1300000 + 25000 * q);
+      sisaWow.textContent = fmt(1700000 - 25000 * q);
+      barWow.style.width = ((1300000 + 25000 * q) / BATAS * 100).toFixed(1) + "%";
+      if (pBaris > 0 && pBaris < 1) jatahWow.classList.add("gulung");
+      else jatahWow.classList.remove("gulung");
+      /* 4 — toast muncul lalu memudar (4,2–6,0 dtk) */
+      var pToast = batasi((t - 4200) / 400),
+          eToast = easeOutBack(pToast),
+          pToastHilang = batasi((t - 5600) / 400);
+      toastWow.style.opacity = String(pToast * (1 - pToastHilang));
+      toastWow.style.transform = "scale(" + (pToastHilang > 0 ? 1 : Math.max(0.01, eToast)).toFixed(2) + ")";
+      /* 5 — parallax halus (lerp menuju target mouse) */
+      mx += (mxT - mx) * 0.06;
+      my += (myT - my) * 0.06;
+      goyangWow.style.transform = "translate(" + (mx * 6).toFixed(1) + "px," + (my * 4).toFixed(1) + "px)";
+      koinWow.forEach(function(k){
+        var d = parseFloat(k.getAttribute("data-dalam") || "1");
+        k.style.transform = "translate(" + (mx * -9 * d).toFixed(1) + "px," + (my * -7 * d).toFixed(1) + "px)";
       });
     }
 
-    if (gerakKecil){
-      busurIkon.forEach(function(g, i){
-        var pt = busurPath.getPointAtLength(panjangBusur / 2 + (i - 1.5) * jarakIkon);
-        g.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ")");
-      });
+    if (gerakKecilWow){
+      aturAkhir();
     } else {
-      var ioBusur = new IntersectionObserver(function(es){
-        es.forEach(function(e){ busurTerlihat = e.isIntersecting; });
-      }, { threshold: 0.1 });
-      ioBusur.observe(panelBusur);
-      (function putarBusur(now){
-        if (busurTerlihat) gambarBusur(now);
-        requestAnimationFrame(putarBusur);
+      var ioWow = new IntersectionObserver(function(es){
+        es.forEach(function(e){ wowTerlihat = e.isIntersecting; });
+      }, { threshold: 0.15 });
+      ioWow.observe(panelHp);
+      if (pointerHalus){
+        panelHp.addEventListener("mousemove", function(e){
+          var r = panelHp.getBoundingClientRect();
+          mxT = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          myT = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        });
+        panelHp.addEventListener("mouseleave", function(){ mxT = 0; myT = 0; });
+      }
+      (function putarWow(now){
+        if (wowTerakhir === null) wowTerakhir = now;
+        var dt = now - wowTerakhir;
+        wowTerakhir = now;
+        if (dt > 100) dt = 100;
+        if (wowTerlihat){
+          wowAkumulasi += dt;
+          gambarWow(wowAkumulasi % LOOP);
+        }
+        requestAnimationFrame(putarWow);
       })(performance.now());
     }
   }
