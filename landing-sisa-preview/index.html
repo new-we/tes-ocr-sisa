@@ -7,34 +7,39 @@
 <meta name="description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
 <noscript><style>.muncul{opacity:1!important;transform:none!important}</style></noscript>
 <style>
+/* Hallmark · theme: custom (Sisa green) · genre: editorial · shape: ledger · signature: living phone · copy: verbatim · job: waitlist */
 /* Landing waitlist Sisa — rombak 2 Des 2026: tatanan ala Mercora (hero dua
    kolom + kartu interaktif, masalah, fitur, cara kerja, FAQ, CTA), isi dan
    scene WOW "HP Sisa yang hidup" di seksi masalah (permintaan ARIEF 2 Des).
    Warna brand dipertahankan dari desain
    Client 1 Des: teal #0F766E, latar #F6F4EE, ink #17231C.
-   Semua CSS/JS inline, tanpa request eksternal (font sistem saja). */
+   Semua CSS/JS inline, tanpa request eksternal (font sistem saja).
+   Rombak 2 Des siang: full-width (gutter kecil, tanpa container 1080px),
+   FAQ dua kolom agar tepinya rata, pita masalah garis buku kas, pita
+   privasi gelap, kartu fitur asimetris, copy dirapikan supaya terdengar
+   seperti ditulis manusia. */
 :root{
   --bg:#f6f4ee;--card:#ffffff;--ink:#17231c;--mute:#667a6e;
   --line:#e2e8e3;--brand:#0f766e;--brand-dark:#0b5e57;--brand-soft:#e3efec;
-  --warn:#b3541e;--bad:#c93c3c;--r:16px;
+  --warn:#b3541e;--bad:#c93c3c;--mint:#bfe8e0;--putih:#f2faf7;--bayang:rgb(23 35 28 / .07);--bayang-kuat:rgb(23 35 28 / .28);--bayang-tipis:rgb(23 35 28 / .14);--brand-glow:rgb(15 118 110 / .35);--brand-glow-40:rgb(15 118 110 / .4);--brand-glow-45:rgb(15 118 110 / .45);--brand-fokus:rgb(15 118 110 / .25);--krim-72:rgb(246 244 238 / .72);--krim-22:rgb(246 244 238 / .22);--garis-halus:rgb(15 118 110 / .06);--r:16px;
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  overflow-x:hidden}
-h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word}
+  overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:balance}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-@media(min-width:900px){.wrap{padding:0 32px}}
-section{padding:44px 0}
+::selection{background:var(--brand);color:var(--putih)}
+.wrap{padding:0 clamp(16px,4vw,48px)}
+section{padding:clamp(56px,7vw,96px) 0}
 .sec-judul{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;margin-bottom:10px}
 .sec-sub{color:var(--mute);max-width:56ch;margin-bottom:28px}
 /* Reveal saat scroll */
-.muncul{opacity:0;transform:translateY(18px);
+.js .muncul{opacity:0;transform:translateY(18px);
   transition:opacity .6s ease,transform .6s ease}
 .muncul.tampak{opacity:1;transform:none}
 /* Header */
@@ -43,7 +48,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
   padding-top:16px;padding-bottom:16px}
 .logo{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);
   text-decoration:none}
-.btn{display:inline-block;background:var(--brand);color:#fff;font:600 1rem inherit;
+.btn{display:inline-block;background:var(--brand);color:var(--putih);font:600 1rem inherit;
   border:0;border-radius:12px;padding:12px 22px;cursor:pointer;text-decoration:none;
   white-space:nowrap}
 .btn:hover{background:var(--brand-dark)}
@@ -52,66 +57,76 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .btn-ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
 .btn-ghost:hover{background:var(--brand-soft)}
 /* Hero */
-.hero{padding:40px 0 28px}
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(48px,7vw,96px)}
 .hero-grid{display:grid;gap:28px;align-items:start}
+.hero-grid>div:first-child{max-width:640px}
+.kartu-jatah{max-width:620px;width:100%;justify-self:end}
 @media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}}
-.hero h1{font-size:clamp(2.3rem,5.2vw,3.4rem);font-weight:800;letter-spacing:-.03em;
+.hero h1{font-size:clamp(2.4rem,5.6vw,3.9rem);font-weight:800;letter-spacing:-.03em;
   line-height:1.08;margin-bottom:16px}
+.coret{position:relative;white-space:nowrap}
+.coret svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.3em;overflow:visible}
 .lede{font-size:1.1rem;color:var(--mute);max-width:52ch;margin-bottom:24px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .bukti{font-size:.95rem;color:var(--mute)}
 .bukti b{color:var(--brand)}
 /* Kartu jatah interaktif */
-.kartu-jatah{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:24px;box-shadow:0 10px 30px rgb(23 35 28 / .07)}
+.kartu-jatah{background:var(--card);border-radius:18px;
+  padding:24px;box-shadow:0 10px 30px var(--bayang)}
 .kartu-jatah .cap{font-size:.95rem;color:var(--mute)}
 .toggle{display:flex;gap:8px;margin:12px 0 16px}
 .toggle button{flex:1;border:1.5px solid var(--line);background:var(--bg);
   color:var(--ink);font:600 .95rem inherit;border-radius:10px;padding:9px 4px;
   cursor:pointer}
-.toggle button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.toggle button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--putih)}
 .angka-jatah{font-size:clamp(2.4rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;
   color:var(--brand);line-height:1.1}
 .angka-jatah small{font-size:.45em;font-weight:700;color:var(--mute);letter-spacing:0}
 .rumus{font-size:.95rem;color:var(--mute);margin:10px 0 18px}
 .rumus b{color:var(--ink)}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;width:96.7%;background:var(--brand);
-  border-radius:99px;transition:width .7s ease}
+.bar>i{display:block;height:100%;width:100%;background:var(--brand);
+  border-radius:99px;transform:scaleX(.967);transform-origin:left;transition:transform .7s ease}
 .bar-label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);
   margin-top:8px}
 .dompet-row{display:flex;align-items:center;gap:16px;margin-top:18px;
   padding-top:18px;border-top:1px solid var(--line)}
 .dompet{position:relative;flex:none;width:118px;height:80px;border:3px solid var(--ink);
   border-radius:14px;overflow:hidden;background:var(--bg)}
-.dompet .isi{position:absolute;left:0;right:0;bottom:0;height:96.7%;
-  background:var(--brand);transition:height .7s ease}
+.dompet .isi{position:absolute;left:0;right:0;bottom:0;height:100%;
+  background:var(--brand);transform:scaleY(.967);transform-origin:bottom;transition:transform .7s ease}
 .dompet .tutup{position:absolute;top:8px;right:-6px;width:34px;height:26px;
   background:var(--card);border:3px solid var(--ink);border-radius:8px}
 .dompet-cap{font-size:.95rem;color:var(--mute)}
 .dompet-cap b{display:block;color:var(--ink);font-size:1.05rem}
 /* Masalah */
+.masalah-band{background-color:var(--brand-soft);
+  background-image:repeating-linear-gradient(0deg,transparent 0 33px,var(--garis-halus) 33px 34px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.masalah-band .sec-judul{font-size:clamp(1.9rem,4.4vw,2.9rem)}
 .masalah-grid{display:grid;gap:16px}
 @media(min-width:900px){.masalah-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:stretch}}
-.masalah-kartu{display:grid;gap:16px;align-content:start}
+.masalah-kartu{display:grid;gap:16px;align-content:start;max-width:680px}
 /* Panel visual WOW — "HP Sisa yang hidup sendiri" (permintaan ARIEF 2 Des):
    struk terbang masuk, chip mendarat, jatah menghitung, toast. Loop 12 detik. */
-.panel-hp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  padding:20px;box-shadow:0 10px 30px rgb(23 35 28 / .07);overflow:hidden}
+.panel-hp{background:var(--card);border-radius:var(--r);
+  padding:20px;box-shadow:0 10px 30px var(--bayang);overflow:hidden;
+  max-width:620px;width:100%;justify-self:center}
+@media(min-width:900px){.panel-hp{justify-self:end}}
 .panel-hp .cap{font-size:.95rem;color:var(--mute);text-align:center;margin-top:10px}
 .hp-scene{position:relative;height:560px}
 @media(max-width:899px){.hp-scene{height:540px}}
 .hp-goyang{position:absolute;left:50%;top:74px;width:236px;margin-left:-118px;will-change:transform}
-.hp{background:#17231c;border-radius:30px;padding:10px;
-  box-shadow:0 18px 40px rgb(23 35 28 / .28);animation:napas 3.6s ease-in-out infinite}
-.hp-layar{position:relative;background:#f6f4ee;border-radius:20px;
+.hp{background:var(--ink);border-radius:30px;padding:10px;
+  box-shadow:0 18px 40px var(--bayang-kuat);animation:napas 3.6s ease-in-out infinite}
+.hp-layar{position:relative;background:var(--bg);border-radius:20px;
   padding:16px 14px 14px;height:428px;overflow:hidden}
 .hp-judul{font-weight:800;color:var(--brand);font-size:1.15rem}
 .hp-cap{font-size:.82rem;color:var(--mute);margin-top:2px}
 .hp-jatah{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);margin-top:2px}
 .hp-jatah.gulung{animation:gulung .45s ease-out}
 .hp-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.hp-bar>i{display:block;height:100%;width:68.4%;background:var(--brand);border-radius:99px}
+.hp-bar>i{display:block;height:100%;width:100%;background:var(--brand);border-radius:99px;transform:scaleX(.684);transform-origin:left}
 .hp-barlabel{font-size:.8rem;color:var(--mute);margin-top:6px}
 .hp-barlabel b{color:var(--ink)}
 .hp-terbaru{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--ink)}
@@ -120,26 +135,26 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
   border-bottom:1px solid var(--line);font-size:.9rem}
 .hp-list li span:last-child{font-weight:700;white-space:nowrap}
 .hp-list li.baru{background:var(--brand-soft);border-radius:8px;padding:9px 8px;opacity:0}
-.hp-toast{position:absolute;left:14px;right:14px;bottom:14px;background:#17231c;color:#fff;
+.hp-toast{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:var(--putih);
   text-align:center;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;
   opacity:0;transform:scale(.8);pointer-events:none}
-.struk-mini{position:absolute;top:8px;right:4px;width:172px;background:#fff;
+.struk-mini{position:absolute;top:8px;right:4px;width:172px;background:var(--putih);
   border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.8rem;
-  box-shadow:0 8px 20px rgb(23 35 28 / .14);z-index:3;opacity:0}
+  box-shadow:0 8px 20px var(--bayang-tipis);z-index:3;opacity:0}
 .struk-mini .row{display:flex;justify-content:space-between;padding:2px 0}
 .struk-mini .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-weight:800}
-.struk-mini .total.nyala{color:var(--brand);text-shadow:0 0 12px rgb(15 118 110 / .45)}
+.struk-mini .total.nyala{color:var(--brand);text-shadow:0 0 12px var(--brand-glow-45)}
 .struk-mini .scan-line{position:absolute;left:0;right:0;top:0;height:12px;
-  background:linear-gradient(180deg,transparent,rgb(15 118 110 / .4),transparent);opacity:0}
-.chip-terbang{position:absolute;left:0;top:0;z-index:4;background:var(--brand);color:#fff;
+  background:linear-gradient(180deg,transparent,var(--brand-glow-40),transparent);opacity:0}
+.chip-terbang{position:absolute;left:0;top:0;z-index:4;background:var(--brand);color:var(--putih);
   font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 14px;opacity:0;
-  box-shadow:0 8px 18px rgb(15 118 110 / .35);white-space:nowrap}
+  box-shadow:0 8px 18px var(--brand-glow);white-space:nowrap}
 .koin{position:absolute;z-index:1;will-change:transform}
 .koin-in{display:flex;align-items:center;justify-content:center;border-radius:50%;
   background:var(--brand-soft);border:2px solid var(--brand);color:var(--brand);
   font-size:.66rem;font-weight:800;animation:koin 3.4s ease-in-out infinite}
 .hp-bayang{position:absolute;left:50%;bottom:4px;width:200px;height:12px;
-  background:#17231c;border-radius:50%;opacity:.08;animation:bayang 3.6s ease-in-out infinite}
+  background:var(--ink);border-radius:50%;opacity:.08;animation:bayang 3.6s ease-in-out infinite}
 @keyframes koin{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
 @keyframes napas{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes bayang{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.08}50%{transform:translateX(-50%) scaleX(1.06);opacity:.13}}
@@ -158,7 +173,10 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 /* Fitur */
 .fitur-grid{display:grid;gap:16px}
 @media(min-width:700px){.fitur-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){.fitur-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.fitur-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fitur-grid .kartu.lebar{grid-column:span 2}
+  .fitur-grid .kartu.panjang{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start}
+  .fitur-grid .kartu.panjang .ikon{flex:none;margin-bottom:0}}
 .ikon{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);
   color:var(--brand);display:flex;align-items:center;justify-content:center;
   margin-bottom:12px}
@@ -171,7 +189,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .struk .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;
   font-weight:800;animation:total-muncul 2.8s ease infinite}
 .struk .scan{position:absolute;left:0;right:0;top:0;height:14px;
-  background:linear-gradient(180deg,transparent,rgb(15 118 110 / .35),transparent);
+  background:linear-gradient(180deg,transparent,var(--brand-glow),transparent);
   animation:sapu 2.8s linear infinite}
 @keyframes sapu{0%{transform:translateY(-14px)}100%{transform:translateY(150px)}}
 @keyframes total-muncul{0%,55%{opacity:0}70%,100%{opacity:1}}
@@ -188,7 +206,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .langkah{position:relative;padding-left:56px}
 @media(min-width:900px){.langkah{padding-left:0;padding-top:56px}}
 .nomor{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
-  background:var(--brand);color:#fff;font-weight:800;font-size:1.1rem;
+  background:var(--brand);color:var(--putih);font-weight:800;font-size:1.1rem;
   display:flex;align-items:center;justify-content:center}
 @media(min-width:900px){.nomor{top:0;left:0}}
 .langkah h3{font-size:1.08rem;margin-bottom:8px}
@@ -201,8 +219,15 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .privasi-grid{display:grid;gap:16px}
 @media(min-width:900px){.privasi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .privasi-grid .kartu h3{color:var(--brand)}
+.privasi-band{background:var(--ink);color:var(--bg)}
+.privasi-band .sec-judul{color:var(--putih);font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.privasi-band .sec-sub{color:var(--krim-72)}
+.privasi-band .kartu{background:transparent;border-color:var(--krim-22)}
+.privasi-band .kartu h3{color:var(--mint)}
+.privasi-band .kartu p{color:var(--krim-72)}
 /* FAQ */
-.faq{max-width:760px}
+.faq-wrap{display:grid;gap:24px}
+@media(min-width:900px){.faq-wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px);align-items:start}}
 .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;
   margin-bottom:12px;overflow:hidden}
 .faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;
@@ -212,16 +237,16 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .faq-jawab{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .faq-jawab p{padding:0 20px 18px;color:var(--mute)}
 /* Form waitlist */
-.gabung{padding:12px 0 72px}
+.gabung{padding:clamp(40px,6vw,80px) 0 72px}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:28px;max-width:760px;margin:0 auto;box-shadow:0 10px 30px rgb(23 35 28 / .07)}
+  padding:28px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px var(--bayang)}
 .form-card h2{font-size:1.6rem;font-weight:800;margin-bottom:20px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
 .field input,.field select{width:100%;height:52px;font:inherit;color:var(--ink);
   background:var(--card);border:1.5px solid var(--line);border-radius:12px;
   padding:10px 14px}
-.field input:focus,.field select:focus{border-color:var(--brand);outline:3px solid rgb(15 118 110 / .25);outline-offset:0}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:3px solid var(--brand-fokus);outline-offset:0}
 .field input.err{border-color:var(--bad)}
 .field-err{display:none;color:var(--bad);font-size:.9rem;margin-top:6px}
 .field-err.on{display:block}
@@ -251,16 +276,16 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="muncul">
-        <h1>Berapa yang boleh kamu pakai hari ini?</h1>
-        <p class="lede">Sisa mengubah gaji dan tanggal gajian jadi satu angka harian. Foto struk, jumlah terisi otomatis lewat pemindai OCR — tanpa akses rekening.</p>
+        <h1>Berapa yang boleh kamu pakai <span class="coret">hari ini?<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 16 2 30 7 T 60 7 T 90 6 T 118 7" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+        <p class="lede">Gaji dan tanggal gajianmu jadi satu angka harian. Struk tinggal difoto, jumlahnya terisi sendiri lewat OCR.</p>
         <div class="hero-cta">
           <a class="btn" href="#gabung">Gabung waitlist</a>
           <a class="btn btn-ghost" href="#cara-kerja">Lihat cara kerja</a>
         </div>
-        <p class="bukti"><b>Tanpa akses rekening</b> &middot; Foto struk langsung tercatat &middot; Data milikmu</p>
+        <p class="bukti"><b>Tanpa akses rekening.</b> Struk yang difoto langsung tercatat. Datamu tetap milikmu.</p>
       </div>
       <div class="kartu-jatah muncul" aria-label="Contoh jatah harian interaktif">
-        <p class="cap">Contoh jatah harian &mdash; coba geser harinya</p>
+        <p class="cap">Contoh jatah harian. Coba geser harinya.</p>
         <div class="toggle" role="group" aria-label="Hari menuju gajian">
           <button type="button" data-hari="7" aria-pressed="false">7 hari</button>
           <button type="button" data-hari="15" aria-pressed="false">15 hari</button>
@@ -278,10 +303,10 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     </div>
   </section>
 
-  <section aria-labelledby="judul-masalah">
+  <section class="masalah-band" aria-labelledby="judul-masalah">
     <div class="wrap">
       <h2 class="sec-judul muncul" id="judul-masalah">Uang habis sebelum gajian? Bukan salahmu.</h2>
-      <p class="sec-sub muncul">Tidak ada yang pernah memberi tahu berapa yang aman dipakai hari ini. Jadi uang jalan sendiri &mdash; sampai tiba-tiba habis.</p>
+      <p class="sec-sub muncul">Tidak ada yang pernah memberi tahu berapa yang aman dipakai hari ini. Uangmu jalan sendiri, sampai tiba-tiba habis.</p>
       <div class="masalah-grid">
         <div class="masalah-kartu">
           <div class="kartu muncul">
@@ -294,7 +319,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
           </div>
           <div class="kartu muncul">
             <h3>Tagihan kelewat</h3>
-            <p>Kos, langganan, cicilan &mdash; jatuh temponya beda-beda, dan dendanya nyata.</p>
+            <p>Kos, langganan, cicilan. Jatuh temponya beda-beda, dan dendanya nyata.</p>
           </div>
         </div>
         <div class="panel-hp muncul" id="panel-hp">
@@ -334,7 +359,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
             </div>
             <div class="hp-bayang" aria-hidden="true"></div>
           </div>
-          <p class="cap">Foto struk, langsung tercatat &mdash; jatah hari ini ikut berubah.</p>
+          <p class="cap">Foto struk, langsung tercatat. Jatah hari ini ikut berubah.</p>
         </div>
       </div>
       <div class="kartu menipis muncul" id="menipis">
@@ -343,22 +368,22 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         <p class="angka-hari">Hari ke-<span id="hari-ke">1</span> dari 30 menuju gajian</p>
         <div class="bar" aria-hidden="true"><i id="menipis-bar"></i></div>
         <p class="sisa-uang">Sisa uang: <b id="sisa-uang">Rp3.000.000</b></p>
-        <p class="habis">Uang habis &mdash; padahal gajian masih 6 hari lagi.</p>
+        <p class="habis">Uang habis. Padahal gajian masih 6 hari lagi.</p>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="judul-fitur">
     <div class="wrap">
-      <h2 class="sec-judul muncul" id="judul-fitur">Semua yang kamu butuhkan, tanpa yang bikin pusing</h2>
-      <p class="sec-sub muncul">Enam hal yang dikerjakan Sisa untukmu setiap hari.</p>
+      <h2 class="sec-judul muncul" id="judul-fitur">Yang beres sendiri setiap hari</h2>
+      <p class="sec-sub muncul">Tanpa kamu suruh, tanpa kamu kejar.</p>
       <div class="fitur-grid">
         <div class="kartu muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
           <h3>Jatah harian otomatis</h3>
           <p>Gaji dan tanggal gajian jadi satu angka: berapa boleh dipakai hari ini. Dihitung ulang setiap ada pemasukan atau pengeluaran.</p>
         </div>
-        <div class="kartu muncul">
+        <div class="kartu lebar muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11H4z"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><circle cx="12" cy="13" r="3"/></svg></div>
           <h3>Foto struk / QRIS otomatis tercatat</h3>
           <p>Foto struknya, biarkan pemindai OCR membaca jumlahnya. Kamu periksa dulu angkanya sebelum disimpan.</p>
@@ -374,7 +399,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         <div class="kartu muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
           <h3>Pengingat harian</h3>
-          <p>Diingatkan sebelum tagihan jatuh tempo dan kalau hari ini belum mencatat. Muncul saat kamu buka aplikasi &mdash; bukan notifikasi yang mengganggu.</p>
+          <p>Diingatkan sebelum tagihan jatuh tempo dan kalau hari ini belum mencatat. Muncul saat kamu buka aplikasi, bukan notifikasi yang mengganggu.</p>
         </div>
         <div class="kartu muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-6 4 4 6-8 3 4"/><path d="M3 21h18"/></svg></div>
@@ -383,13 +408,15 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         </div>
         <div class="kartu muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Privasi &mdash; tanpa akses rekening bank</h3>
+          <h3>Rekeningmu tidak disentuh</h3>
           <p>Sisa tidak pernah meminta akses rekening atau m-banking. Semua angka kamu yang isi sendiri.</p>
         </div>
-        <div class="kartu muncul">
+        <div class="kartu panjang muncul">
           <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="13" height="12" rx="2"/><rect x="8" y="12" width="13" height="8" rx="2"/></svg></div>
-          <h3>Sinkronisasi antar perangkat</h3>
-          <p>Catat di HP, lanjut di laptop. Datamu tersimpan di akunmu dan tersinkron.</p>
+          <div>
+            <h3>Sinkronisasi antar perangkat</h3>
+            <p>Catat di HP, lanjut di laptop. Datamu tersimpan di akunmu dan tersinkron.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -398,7 +425,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   <section id="cara-kerja" aria-labelledby="judul-cara">
     <div class="wrap">
       <h2 class="sec-judul muncul" id="judul-cara">Cara kerja Sisa</h2>
-      <p class="sec-sub muncul">Tiga langkah, tidak ada yang keempat.</p>
+      <p class="sec-sub muncul">Cuma tiga langkah.</p>
       <div class="langkah-wrap">
         <div class="garis" id="garis-langkah" aria-hidden="true"></div>
         <div class="langkah muncul">
@@ -434,10 +461,10 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     </div>
   </section>
 
-  <section aria-labelledby="judul-privasi">
+  <section class="privasi-band" aria-labelledby="judul-privasi">
     <div class="wrap">
       <h2 class="sec-judul muncul" id="judul-privasi">Datamu milikmu.</h2>
-      <p class="sec-sub muncul">Sisa dibuat untuk orang yang hati-hati dengan uangnya &mdash; dan dengan datanya.</p>
+      <p class="sec-sub muncul">Sisa dibuat untuk orang yang hati-hati dengan uangnya, dan dengan datanya.</p>
       <div class="privasi-grid">
         <div class="kartu muncul">
           <h3>Tanpa akses rekening</h3>
@@ -456,8 +483,11 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   </section>
 
   <section aria-labelledby="judul-faq">
-    <div class="wrap">
-      <h2 class="sec-judul muncul" id="judul-faq">Pertanyaan yang sering ditanya</h2>
+    <div class="wrap faq-wrap">
+      <div class="faq-judul muncul">
+        <h2 class="sec-judul" id="judul-faq">Pertanyaan yang sering ditanya</h2>
+        <p class="sec-sub">Yang paling sering ditanyakan sebelum daftar.</p>
+      </div>
       <div class="faq muncul">
         <div class="faq-item">
           <button type="button" aria-expanded="false">Apakah Sisa gratis?<span class="tanda" aria-hidden="true">+</span></button>
@@ -486,7 +516,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   <section class="gabung" id="gabung">
     <div class="wrap">
       <h2 class="sec-judul muncul" style="text-align:center">Siap tahu berapa boleh dipakai hari ini?</h2>
-      <p class="sec-sub muncul" style="text-align:center;margin-left:auto;margin-right:auto">Gabung waitlist &mdash; kamu yang pertama tahu saat Sisa dibuka.</p>
+      <p class="sec-sub muncul" style="text-align:center;margin-left:auto;margin-right:auto">Gabung waitlist. Kamu yang pertama tahu saat Sisa dibuka.</p>
       <div class="form-card muncul">
         <h2>Gabung waitlist Sisa</h2>
         <form id="form" novalidate>
@@ -548,6 +578,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 <script>
 (function(){
   "use strict";
+  document.documentElement.classList.add("js");
   /* Animasi landing — scene WOW "HP Sisa yang hidup" (atas permintaan ARIEF
      2 Des 2026): struk terbang masuk, chip mendarat, jatah menghitung,
      toast; count-up angka, bar/fill beranimasi, garis scan struk, angka
@@ -606,8 +637,8 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     var persen = (sisa / UANG_BEBAS) * 100;
     hariEl.textContent = String(hari);
     sisaEl.textContent = fmt(sisa);
-    barEl.style.width = persen.toFixed(1) + "%";
-    dompetIsi.style.height = persen.toFixed(1) + "%";
+    barEl.style.transform = "scaleX(" + (persen / 100).toFixed(3) + ")";
+    dompetIsi.style.transform = "scaleY(" + (persen / 100).toFixed(3) + ")";
     dompetTeks.textContent = fmt(sisa) + " tersisa";
     countUp(jatah);
     document.querySelectorAll(".toggle button").forEach(function(b){
@@ -635,7 +666,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     var sisa = Math.max(0, UANG_BEBAS - 125000 * (hari - 1));
     hariKe.textContent = String(hari);
     sisaUang.textContent = fmt(sisa);
-    menipisBar.style.width = (sisa / UANG_BEBAS * 100).toFixed(1) + "%";
+    menipisBar.style.transform = "scaleX(" + (sisa / UANG_BEBAS).toFixed(3) + ")";
     menipis.classList.toggle("habis", sisa === 0);
     hari++;
     if (hari > 31){
@@ -696,7 +727,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       jatahWow.textContent = fmt(139583);
       terpakaiWow.textContent = fmt(1325000);
       sisaWow.textContent = fmt(1675000);
-      barWow.style.width = "69.7%";
+      barWow.style.transform = "scaleX(0.697)";
       barisWow.style.opacity = "1";
       barisWow.style.transform = "none";
       toastWow.style.opacity = "0";
@@ -735,7 +766,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       jatahWow.textContent = fmt(141666 - 2083 * q);
       terpakaiWow.textContent = fmt(1300000 + 25000 * q);
       sisaWow.textContent = fmt(1700000 - 25000 * q);
-      barWow.style.width = ((1300000 + 25000 * q) / BATAS * 100).toFixed(1) + "%";
+      barWow.style.transform = "scaleX(" + ((1300000 + 25000 * q) / BATAS).toFixed(3) + ")";
       if (pBaris > 0 && pBaris < 1) jatahWow.classList.add("gulung");
       else jatahWow.classList.remove("gulung");
       /* 4 — toast muncul lalu memudar (4,2–6,0 dtk) */
